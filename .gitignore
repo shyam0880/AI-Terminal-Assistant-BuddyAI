@@ -1,0 +1,6 @@
+# Ignore sensitive files - rename config.example.py to config.py and add your key
+config.py
+__pycache__/
+*.pyc
+*.pyo
+.env
