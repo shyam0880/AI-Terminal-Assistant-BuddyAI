@@ -6,19 +6,22 @@ A lightweight AI-powered terminal assistant that answers your questions directly
 
 ## Features
 
-- Ask anything directly from your terminal
-- Typewriter effect like ChatGPT
-- Color-coded output (headers, commands, bullets)
-- Animated loading spinner while waiting
-- Clean error handling (timeout, no internet, etc.)
-- Works with OpenRouter (free) or any OpenAI-compatible API
+- **Two modes**: One-shot (quick questions) and REPL (interactive chat sessions)
+- **REPL Mode**: Interactive chat with conversation history and session memory
+- **Rich markdown rendering**: Beautiful table formatting powered by Rich library
+- **Typewriter effect**: ChatGPT-like animated text output
+- **Color-coded output**: Headers, commands, bullets with distinct colors
+- **Animated loading spinner**: Visual feedback while waiting for responses
+- **Smart table handling**: Automatic sanitization of markdown tables with pipe characters
+- **Clean error handling**: Timeout, connection, and API error management
+- **Works with OpenRouter**: Free API access or any OpenAI-compatible API
 
 ---
 
 ## Requirements
 
 - Python 3.7+
-- pip packages: `requests`, `colorama`
+- pip packages: `requests`, `colorama`, `rich`
 - An API key (see options below)
 
 ---
@@ -91,11 +94,43 @@ Now you can type `buddy` (or whatever you named it) from any terminal window.
 
 ## Usage
 
+### REPL Mode (Interactive Chat)
+Run `buddy` without arguments to start an interactive chat session:
+```bash
+buddy
+```
+
+This launches an interactive REPL where you can have a continuous conversation with the AI. The assistant remembers the conversation history, making follow-up questions natural.
+
+**REPL Features:**
+- Conversation memory within the session
+- Type `exit` or `quit` to exit
+- Press `Ctrl+C` to quit anytime
+- Perfect for complex multi-step questions
+
+**Example REPL Session:**
+```bash
+> buddy
+Buddy AI Terminal Assistant
+Type 'exit', 'quit', or press Ctrl+C to quit
+
+you: how do I create a git branch
+[AI explains git branch creation]
+
+you: what about switching to it?
+[AI explains with context from previous question]
+
+you: exit
+Goodbye!
+```
+
+### One-Shot Mode (Quick Questions)
+Pass your question as arguments for a quick one-time answer:
 ```bash
 buddy <your question>
 ```
 
-### Examples
+**Examples:**
 ```bash
 buddy how to undo last git commit
 buddy what is docker compose
@@ -113,6 +148,7 @@ buddy what is the difference between merge and rebase
 | Python | Core language |
 | OpenRouter API | AI model access (free) |
 | colorama | Terminal colors |
+| rich | Markdown rendering and table formatting |
 | requests | HTTP API calls |
 | threading | Loading animation |
 
@@ -122,7 +158,7 @@ buddy what is the difference between merge and rebase
 
 ```
 buddy-ai/
-├── buddy.py              # Main script
+├── buddy.py              # Main script with REPL and one-shot modes
 ├── buddy.bat             # Windows shortcut
 ├── config.example.py     # Config template — rename to config.py and add your key
 ├── requirements.txt      # Python dependencies
@@ -131,12 +167,26 @@ buddy-ai/
 
 ---
 
+## What's New
+
+### Version 2.0 Features
+- **REPL Mode**: Interactive chat sessions with conversation memory
+- **Rich Library Integration**: Beautiful markdown table rendering
+- **Table Sanitization**: Automatically fixes malformed markdown tables
+- **Enhanced System Prompt**: Better handling of special characters in tables
+- **Improved Token Limit**: Increased from 300 to 500 tokens for longer responses
+- **Dual Mode Support**: Choose between quick one-shot or interactive REPL
+
+---
+
 ## Notes
 
 - `config.py` is in `.gitignore` — never commit your real API key
 - The free OpenRouter API can be slow at times — this is expected
 - For faster responses, try Groq (free and very fast)
+- REPL mode maintains conversation history only during the active session
 - Works best on Windows with the `.bat` shortcut setup
+- Rich library provides beautiful table formatting in both modes
 
 ---
 
